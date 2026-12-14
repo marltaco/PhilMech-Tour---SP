@@ -1,8 +1,194 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "360° Campus & Indoor Wayfinding";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container-xl hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow-pill">360° Campus &amp; Indoor Wayfinding</span>
+            <h1 class="hero-title">
+                Locate your office or laboratory anywhere in PHilMech.
+            </h1>
+            <p class="hero-subtitle">
+                Preview the building and entrance in 360° before you arrive, then follow the gold arrows step by step right to its door.
+            </p>
+            <div class="hero-actions">
+                <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">Explore now →</a>
+                <button type="button" class="btn-wf-secondary" id="heroGuideBtn">How it works</button>
+            </div>
+        </div>
+
+        <div class="hero-preview-card" aria-label="PHilMech Wayfinder preview">
+            <div class="preview-topbar">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-url">PHilMech Campus Map • Muñoz, Nueva Ecija</span>
+            </div>
+            <div class="preview-body">
+                <div class="preview-stat-row">
+                    <div class="preview-stat">
+                        <strong>19</strong>
+                        <span>Buildings &amp; Zones</span>
+                    </div>
+                    <div class="preview-stat">
+                        <strong>360°</strong>
+                        <span>Interactive Views</span>
+                    </div>
+                    <div class="preview-stat">
+                        <strong>➜</strong>
+                        <span>Door-to-Door</span>
+                    </div>
+                </div>
+
+                <div class="preview-route-box">
+                    <div class="preview-pin">● Main Gate → Central Spine → Destination Office</div>
+                    <p class="mb-0">
+                        Jump straight to Administration, R&amp;D Laboratories, TMDC, AFMechERN, or Engineering Workshops with instant distance sorting.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEM -> SOLUTION SECTION -->
+<section class="section-block section-alt">
+    <div class="container-xl">
+        <div class="section-head">
+            <h2>Visiting a new office shouldn’t start with getting lost.</h2>
+            <p>Whether you are a researcher, trainee, supplier, or guest, PHilMech’s compound spans specialized divisions, labs, and demo facilities.</p>
+        </div>
+
+        <div class="ps-grid">
+            <article class="ps-card">
+                <div class="ps-half ps-problem">
+                    <span class="ps-tag tag-problem">Problem</span>
+                    <h3>Spread-out facilities</h3>
+                    <p>Divisions, workshops, dormitories, and testing areas are spread across the compound in buildings many visitors have never entered.</p>
+                </div>
+                <div class="ps-half ps-solution">
+                    <span class="ps-tag tag-solution">Solution</span>
+                    <h3>360° views before you walk</h3>
+                    <p>Key entrances, roadways, and hallways are captured in 360° so landmarks already look familiar before you step on site.</p>
+                </div>
+            </article>
+
+            <article class="ps-card">
+                <div class="ps-half ps-problem">
+                    <span class="ps-tag tag-problem">Problem</span>
+                    <h3>Division acronyms that say little</h3>
+                    <p>Codes like AFMechERN, BPED, FMFOD, LSD, and AMDPC don’t tell you which road turn or building door leads inside.</p>
+                </div>
+                <div class="ps-half ps-solution">
+                    <span class="ps-tag tag-solution">Solution</span>
+                    <h3>Search by division, office, or room</h3>
+                    <p>Type any office name, division acronym, or facility in the search bar to pinpoint its exact building and entrance.</p>
+                </div>
+            </article>
+
+            <article class="ps-card">
+                <div class="ps-half ps-problem">
+                    <span class="ps-tag tag-problem">Problem</span>
+                    <h3>No time to wander around</h3>
+                    <p>Stopping to ask for directions between offices costs valuable time when you have a scheduled meeting or training.</p>
+                </div>
+                <div class="ps-half ps-solution">
+                    <span class="ps-tag tag-solution">Solution</span>
+                    <h3>Directions straight to the door</h3>
+                    <p>Follow the gold arrows along the clearest route, step by step, from the campus gate right to your destination.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- MAPPED FACILITIES SHOWCASE -->
+<section class="section-block">
+    <div class="container-xl">
+        <div class="mapped-banner">
+            <div>
+                <span class="eyebrow-pill">Agency Coverage</span>
+                <h2 class="mt-2">Every key PHilMech facility, mapped.</h2>
+                <p class="mb-0">
+                    All 19 PHilMech offices, research divisions, laboratories, training centers, and demo farms are pinned on the campus map—built to expand room by room without changing how you navigate.
+                </p>
+            </div>
+            <div class="mapped-cta">
+                <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">View all 19 buildings →</a>
+            </div>
+        </div>
+
+        <div class="zone-grid">
+            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="Administration">
+                <span class="zone-code">ADMIN • LSD • FMFOD</span>
+                <h3>Administration &amp; Support</h3>
+                <p>Main Gate entry, Director’s Office, Finance, Administrative, and Laboratory Services.</p>
+            </a>
+            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="Research">
+                <span class="zone-code">R&amp;D • BPED • AMD</span>
+                <h3>Research &amp; Engineering Divisions</h3>
+                <p>Bio-Process Engineering, Agricultural Mechanization, and postharvest R&amp;D facilities.</p>
+            </a>
+            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="Training">
+                <span class="zone-code">TMDC • TRAINING • DORM</span>
+                <h3>Training &amp; Visitor Facilities</h3>
+                <p>Technology Management &amp; Demonstration Center, Training Hall, and Dormitory.</p>
+            </a>
+            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="AFMechERN">
+                <span class="zone-code">AFMECHERN • WORKSHOP • DEMO</span>
+                <h3>Networks, Workshops &amp; Demo Zones</h3>
+                <p>AFMechERN Building, Machinery Workshop, Motorpool, and Field Demo Areas A–C.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT IT DOES FEATURE GRID -->
+<section class="section-block section-alt">
+    <div class="container-xl">
+        <div class="section-head">
+            <h2>What PHilMech Wayfinder does</h2>
+            <p>Everything you need to orient yourself on campus in seconds.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🧭</span>
+                <h3>360° panoramas</h3>
+                <p>Inspect gates, road junctions, corridors, and doorways in full 360° before visiting.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔎</span>
+                <h3>Office &amp; division search</h3>
+                <p>Look up any facility by full name, room label, or PHilMech division code.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">➜</span>
+                <h3>Guided directions</h3>
+                <p>Follow gold arrows along the route step by step with one-click back navigation.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Fast look-up</h3>
+                <p>Jump straight to a building’s entry panorama directly from the map or list drawer.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🗺️</span>
+                <h3>Campus map</h3>
+                <p>See exact building pin locations across the PHilMech compound at a glance.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📍</span>
+                <h3>Nearest first</h3>
+                <p>Enable location access on the map to see how far each building is from where you stand.</p>
+            </div>
+        </div>
+
+        <div class="bottom-cta">
+            <h3>Ready to walk the campus?</h3>
+            <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">Start exploring →</a>
+        </div>
+    </div>
+</section>
