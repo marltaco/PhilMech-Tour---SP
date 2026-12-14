@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Navigate PHilMech";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+<link rel="stylesheet" href="~/css/wayfinder.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+<link rel="stylesheet" href="~/css/wayfinder.css" />
+
+<div class="wayfinder-shell">
+    <!-- MAP VIEW (Default, matches reference layout) -->
+    <div id="mapView" class="map-view">
+        <div class="map-toolbar-left">
+            <select id="categoryFilter" class="map-pill">
+                <option value="ALL">ALL BUILDINGS</option>
+            </select>
+
+            <select id="sortOrder" class="map-pill">
+                <option value="NEAREST">NEAREST FIRST</option>
+                <option value="NAME">A - Z</option>
+            </select>
+
+            <button id="recenterBtn" type="button" class="map-pill map-pill-icon" title="Recenter Map">↻</button>
+        </div>
+
+        <div class="map-toolbar-right">
+            <button id="toggleListBtn" type="button" class="map-pill">⊞ SHOW LIST</button>
+        </div>
+
+        <!-- Slide-out list & room search drawer -->
+        <aside id="buildingDrawer" class="building-drawer" hidden>
+            <div class="drawer-header">
+                <input id="roomSearch" type="text" placeholder="Search room, lab, or building..." autocomplete="off" />
+                <button id="closeDrawerBtn" type="button" class="drawer-close">✕</button>
+            </div>
+            <div id="buildingList" class="building-list"></div>
+        </aside>
+
+        <div id="campusMap"></div>
+    </div>
+
+    <!-- 360° VIEWER MODE (Opens when clicking a building pin or room) -->
+    <div id="tourView" class="tour-view" hidden>
+        <div id="stepBanner" class="step-banner">
+            <div class="step-left">
+                <button id="backToMapBtn" type="button" class="btn-map-return">← Campus Map</button>
+                <div class="step-text">
+                    <strong id="stepCounter"></strong>
+                    <span id="stepInstruction"></span>
+                </div>
+            </div>
+            <button id="backBtn" type="button" class="btn-back" hidden>← Previous Area</button>
+        </div>
+
+        <div id="panorama"></div>
+        <div id="streetViewViewer" class="street-view-frame" hidden>
+            <iframe src="https://www.google.com/maps/embed?pb=!4v1796867275242!6m8!1m7!1sCKFqX5MlK8Bx7O3EH-SukQ!2m2!1d15.73959977515272!2d120.940013596708!3f337.3567264179254!4f-12.57742388083284!5f0.7820865974627469"
+                    title="Google Street View of the PHilMech Main Gate"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script src="~/js/wayfinder.js" asp-append-version="true"></script>

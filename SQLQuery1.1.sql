@@ -1,0 +1,21 @@
+﻿-- Update specific scenes to their new panorama filenames
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/main-gate.jpg'  WHERE SceneKey = 'main-lobby';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/eng-lab.jpg'    WHERE SceneKey = 'eng-lab';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/admin.jpg'      WHERE SceneKey = 'admin-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/rnd.jpg'        WHERE SceneKey = 'rnd-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/lsd.jpg'        WHERE SceneKey = 'lsd-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/amd.jpg'        WHERE SceneKey = 'amd-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/fmfod.jpg'      WHERE SceneKey = 'fmfod-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/bped.jpg'       WHERE SceneKey = 'bped-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/amdpc.jpg'      WHERE SceneKey = 'amdpc-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/afmechern.jpg'  WHERE SceneKey = 'afmechern-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/tmdc.jpg'       WHERE SceneKey = 'tmdc-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/dorm.jpg'       WHERE SceneKey = 'dorm-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/training.jpg'   WHERE SceneKey = 'training-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/property.jpg'   WHERE SceneKey = 'prop-stor-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/motorpool.jpg'  WHERE SceneKey = 'motorpool-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/workshop.jpg'   WHERE SceneKey = 'mach-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/demo-a.jpg'     WHERE SceneKey = 'demo-a-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/demo-b.jpg'     WHERE SceneKey = 'demo-b-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/demo-c.jpg'     WHERE SceneKey = 'demo-c-entry';
+UPDATE dbo.Scenes SET ImagePath = '/images/panoramas/fish-pond.jpg'  WHERE SceneKey = 'fish-pond-entry';
