@@ -192,23 +192,29 @@ function renderBuildings() {
             : '';
 
         const roomButtons = b.destinations.map(d => `
-            <button type="button" class="room-chip" data-dest-id="${d.destinationId}">
+            <button type="button"
+                    data-dest-id="${d.destinationId}"
+                    class="w-full text-left px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:bg-philmech-gold hover:border-philmech-gold hover:text-slate-950 hover:font-bold text-xs font-medium transition cursor-pointer">
                 ➜ ${d.code ? d.code + ' — ' : ''}${d.name} (Floor ${d.floorNumber})
             </button>
         `).join('');
 
         return `
-            <div class="bldg-card">
-                <div class="bldg-card-head" data-bldg-id="${b.buildingId}">
+            <div class="rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200 dark:border-zinc-700 hover:border-philmech-green dark:hover:border-philmech-gold p-3 transition">
+                <div data-bldg-id="${b.buildingId}" class="group flex justify-between items-start gap-2 cursor-pointer">
                     <div>
-                        <div class="bldg-title">${b.name}</div>
-                        <div class="bldg-meta">${b.code} • ${b.floorCount} floor(s) • ${b.roomCount} room(s)${distLabel}</div>
+                        <div class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-philmech-green dark:group-hover:text-philmech-gold transition">
+                            ${b.name}
+                        </div>
+                        <div class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+                            ${b.code} • ${b.floorCount} floor(s) • ${b.roomCount} room(s)${distLabel}
+                        </div>
                     </div>
                 </div>
-                <div class="bldg-rooms">${roomButtons}</div>
+                ${roomButtons ? `<div class="mt-2.5 flex flex-col gap-1.5">${roomButtons}</div>` : ''}
             </div>
         `;
-    }).join('') || '<p style="color:#94a3b8;padding:8px;">No matching buildings or rooms.</p>';
+    }).join('') || '<p class="text-xs text-slate-500 dark:text-zinc-400 p-2 m-0">No matching buildings or rooms.</p>';
 }
 
 function fitMapToMarkers() {

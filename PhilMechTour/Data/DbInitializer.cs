@@ -1,5 +1,5 @@
 ﻿using PhilMechTour.Models;
-
+using Microsoft.EntityFrameworkCore;
 namespace PhilMechTour.Data;
 
 public static class DbInitializer
@@ -8,6 +8,7 @@ public static class DbInitializer
     {
         using var scope = app.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        db.Database.Migrate();
 
         // 1. MAIN GATE (keeps your existing LAB-102 guided route working)
         var mainGate = db.Buildings.FirstOrDefault(b => b.Code == "MAIN");
