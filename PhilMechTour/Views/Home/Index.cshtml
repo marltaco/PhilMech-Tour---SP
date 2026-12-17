@@ -2,193 +2,328 @@
     ViewData["Title"] = "360° Campus & Indoor Wayfinding";
 }
 
-<!-- HERO SECTION -->
-<section class="hero-section">
-    <div class="container-xl hero-grid">
-        <div class="hero-copy">
-            <span class="eyebrow-pill">360° Campus &amp; Indoor Wayfinding</span>
-            <h1 class="hero-title">
-                Locate your office or laboratory anywhere in PHilMech.
-            </h1>
-            <p class="hero-subtitle">
-                Preview the building and entrance in 360° before you arrive, then follow the gold arrows step by step right to its door.
-            </p>
-            <div class="hero-actions">
-                <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">Explore now →</a>
-                <button type="button" class="btn-wf-secondary" id="heroGuideBtn">How it works</button>
-            </div>
-        </div>
+<div class="telemetry-grid flex-1">
 
-        <div class="hero-preview-card" aria-label="PHilMech Wayfinder preview">
-            <div class="preview-topbar">
-                <span class="preview-dot"></span>
-                <span class="preview-dot"></span>
-                <span class="preview-dot"></span>
-                <span class="preview-url">PHilMech Campus Map • Muñoz, Nueva Ecija</span>
-            </div>
-            <div class="preview-body">
-                <div class="preview-stat-row">
-                    <div class="preview-stat">
-                        <strong>19</strong>
-                        <span>Buildings &amp; Zones</span>
-                    </div>
-                    <div class="preview-stat">
-                        <strong>360°</strong>
-                        <span>Interactive Views</span>
-                    </div>
-                    <div class="preview-stat">
-                        <strong>➜</strong>
-                        <span>Door-to-Door</span>
-                    </div>
+    <!-- HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-18 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-philmech-green/10 dark:bg-philmech-green-dark/40 border border-philmech-green">
+                    <span class="w-2 h-2 bg-philmech-gold inline-block"></span>
+                    <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-philmech-green dark:text-philmech-mint">
+                        360° Campus &amp; Indoor Wayfinding
+                    </span>
                 </div>
 
-                <div class="preview-route-box">
-                    <div class="preview-pin">● Main Gate → Central Spine → Destination Office</div>
-                    <p class="mb-0">
-                        Jump straight to Administration, R&amp;D Laboratories, TMDC, AFMechERN, or Engineering Workshops with instant distance sorting.
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1] text-surface-dark dark:text-[#e2e2e5] m-0">
+                    Locate your office or laboratory anywhere in PHilMech.
+                </h1>
+
+                <p class="text-base sm:text-lg text-[#38393C] dark:text-[#bfc9bd] max-w-2xl leading-relaxed m-0">
+                    Preview the building and entrance in 360° before you arrive, then follow the gold arrows step by step right to its door.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a asp-controller="Navigate"
+                       asp-action="Index"
+                       class="inline-flex items-center justify-center bg-philmech-gold hover:bg-philmech-gold-hover text-surface-dark font-mono text-xs font-semibold uppercase tracking-[0.1em] px-6 py-3.5 active:opacity-90 transition-colors duration-150 no-underline">
+                        Explore now →
+                    </a>
+                    <button type="button"
+                            id="heroGuideBtn"
+                            class="inline-flex items-center justify-center bg-transparent border border-gray-400 dark:border-philmech-grey text-surface-dark dark:text-[#e2e2e5] font-mono text-xs font-medium uppercase tracking-[0.1em] px-6 py-3.5 hover:border-philmech-green dark:hover:border-philmech-mint hover:text-philmech-green dark:hover:text-philmech-mint transition-colors duration-150 cursor-pointer">
+                        How it works
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5" aria-label="PHilMech Wayfinder preview">
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-6">
+                    <div class="flex items-center justify-between border-b border-gray-300 dark:border-philmech-grey/40 pb-4">
+                        <div>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-philmech-grey m-0">MISSION TELEMETRY</p>
+                            <h2 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] mt-1 mb-0">
+                                PHilMech Campus Map • Muñoz, Nueva Ecija
+                            </h2>
+                        </div>
+                        <div aria-label="System status indicators" class="flex items-center gap-1.5 shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-philmech-green"></span>
+                            <span class="w-2 h-2 rounded-full bg-philmech-mint"></span>
+                            <span class="w-2 h-2 rounded-full bg-philmech-gold"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-philmech-green/8 dark:bg-philmech-green-dark/25 border border-philmech-green/50 p-4">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-surface-dark dark:text-[#e2e2e5]">19</div>
+                            <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-[#38393C] dark:text-[#bfc9bd] mt-1">
+                                Buildings &amp; Zones
+                            </div>
+                        </div>
+                        <div class="bg-philmech-navy/6 dark:bg-philmech-navy/35 border border-gray-300 dark:border-philmech-grey/40 p-4">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-philmech-green dark:text-philmech-mint">360°</div>
+                            <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-[#38393C] dark:text-[#bfc9bd] mt-1">
+                                Interactive Views
+                            </div>
+                        </div>
+                        <div class="bg-surface-light dark:bg-surface-dark-low border border-gray-300 dark:border-philmech-grey/40 p-4">
+                            <div class="font-display text-2xl sm:text-3xl font-bold text-philmech-gold">➜</div>
+                            <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-[#38393C] dark:text-[#bfc9bd] mt-1">
+                                Door-to-Door
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-light-low dark:bg-surface-dark-lowest border border-gray-300 dark:border-philmech-grey/40 p-4 space-y-2">
+                        <div class="font-mono text-xs font-medium text-philmech-green dark:text-philmech-mint flex items-center gap-2">
+                            <span class="text-philmech-gold">●</span>
+                            <span>Main Gate → Central Spine → Destination Office</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            Jump straight to Administration, R&amp;D Laboratories, TMDC, AFMechERN, or Engineering Workshops with instant distance sorting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SYSTEM DIAGNOSTIC: PROBLEM -> SOLUTION -->
+    <section class="border-t border-gray-300 dark:border-philmech-grey/40 bg-white/80 dark:bg-surface-dark-low/60 py-18 sm:py-20" id="how-it-works">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">
+                <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-philmech-gold">
+                    SYSTEM DIAGNOSTIC
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-surface-dark dark:text-[#e2e2e5] m-0">
+                    Visiting a new office shouldn’t start with getting lost.
+                </h2>
+                <p class="text-sm sm:text-base text-[#38393C] dark:text-[#bfc9bd] m-0">
+                    Whether you are a researcher, trainee, supplier, or guest, PHilMech’s compound spans specialized divisions, labs, and demo facilities.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 flex flex-col justify-between hover:border-philmech-green transition-colors duration-150">
+                    <div class="p-6 border-b border-gray-300 dark:border-philmech-grey/40 space-y-3 flex-1">
+                        <span class="inline-block px-2.5 py-1 bg-philmech-gold/15 border border-philmech-gold text-philmech-gold font-mono text-[11px] uppercase tracking-[0.12em]">
+                            PROBLEM
+                        </span>
+                        <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Spread-out facilities</h3>
+                        <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            Multiple research buildings, demo zones, and administrative wings separated across the compound.
+                        </p>
+                    </div>
+                    <div class="p-6 bg-philmech-green/8 dark:bg-philmech-green-dark/20 space-y-3 flex-1">
+                        <span class="inline-block px-2.5 py-1 bg-philmech-green/15 dark:bg-philmech-green/40 border border-philmech-green text-philmech-green dark:text-philmech-mint font-mono text-[11px] uppercase tracking-[0.12em]">
+                            SOLUTION
+                        </span>
+                        <h4 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">360° views before you walk</h4>
+                        <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            Inspect building exteriors, entrances, and landmarks in interactive 360° panoramas prior to arrival.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 flex flex-col justify-between hover:border-philmech-green transition-colors duration-150">
+                    <div class="p-6 border-b border-gray-300 dark:border-philmech-grey/40 space-y-3 flex-1">
+                        <span class="inline-block px-2.5 py-1 bg-philmech-gold/15 border border-philmech-gold text-philmech-gold font-mono text-[11px] uppercase tracking-[0.12em]">
+                            PROBLEM
+                        </span>
+                        <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Division acronyms that say little</h3>
+                        <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            AFMechERN, BPED, FMFOD, LSD, AMDPC — unfamiliar codes make finding the right unit difficult.
+                        </p>
+                    </div>
+                    <div class="p-6 bg-philmech-green/8 dark:bg-philmech-green-dark/20 space-y-3 flex-1">
+                        <span class="inline-block px-2.5 py-1 bg-philmech-green/15 dark:bg-philmech-green/40 border border-philmech-green text-philmech-green dark:text-philmech-mint font-mono text-[11px] uppercase tracking-[0.12em]">
+                            SOLUTION
+                        </span>
+                        <h4 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Search by division, office, or room</h4>
+                        <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            Type any acronym, full division name, or room function to pinpoint the exact building and floor.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 flex flex-col justify-between hover:border-philmech-green transition-colors duration-150">
+                    <div class="p-6 border-b border-gray-300 dark:border-philmech-grey/40 space-y-3 flex-1">
+                        <span class="inline-block px-2.5 py-1 bg-philmech-gold/15 border border-philmech-gold text-philmech-gold font-mono text-[11px] uppercase tracking-[0.12em]">
+                            PROBLEM
+                        </span>
+                        <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">No time to wander around</h3>
+                        <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            Tight schedules for meetings, trainings, and deliveries leave zero margin for wrong turns.
+                        </p>
+                    </div>
+                    <div class="p-6 bg-philmech-green/8 dark:bg-philmech-green-dark/20 space-y-3 flex-1">
+                        <span class="inline-block px-2.5 py-1 bg-philmech-green/15 dark:bg-philmech-green/40 border border-philmech-green text-philmech-green dark:text-philmech-mint font-mono text-[11px] uppercase tracking-[0.12em]">
+                            SOLUTION
+                        </span>
+                        <h4 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Directions straight to the door</h4>
+                        <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                            Follow step-by-step indoor and outdoor wayfinding arrows from the main gate directly to the office door.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENCY COVERAGE -->
+    <section class="border-t border-gray-300 dark:border-philmech-grey/40 py-18 sm:py-20" id="facilities">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+
+            <div class="bg-philmech-navy/6 dark:bg-philmech-navy/35 border border-philmech-green/60 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="inline-block px-2.5 py-1 bg-philmech-green/15 dark:bg-philmech-green/40 border border-philmech-green text-philmech-green dark:text-philmech-mint font-mono text-[11px] uppercase tracking-[0.12em]">
+                        AGENCY COVERAGE
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-surface-dark dark:text-[#e2e2e5] m-0">
+                        Every key PHilMech facility, mapped.
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#38393C] dark:text-[#bfc9bd] m-0">
+                        Explore all 19 PHilMech offices, research divisions, laboratories, training centers, and demo farms in one unified spatial directory.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <a asp-controller="Navigate"
+                       asp-action="Index"
+                       class="inline-flex items-center justify-center bg-philmech-green text-white dark:text-[#e2e2e5] border border-philmech-mint/30 font-mono text-xs uppercase tracking-[0.1em] px-6 py-3.5 hover:bg-philmech-green-dark active:opacity-80 transition-colors duration-150 no-underline">
+                        View all 19 buildings →
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   asp-route-q="Administration"
+                   class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-gold transition-colors duration-150 no-underline block">
+                    <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-philmech-gold">ADMIN • LSD • FMFOD</div>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Administration &amp; Support</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Executive offices, finance, procurement, and central administrative services.
+                    </p>
+                </a>
+
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   asp-route-q="Research"
+                   class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-gold transition-colors duration-150 no-underline block">
+                    <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-philmech-gold">R&amp;D • BPED • AMD</div>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Research &amp; Engineering Divisions</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Postharvest engineering, bio-process labs, and agricultural mechanization R&amp;D.
+                    </p>
+                </a>
+
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   asp-route-q="Training"
+                   class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-gold transition-colors duration-150 no-underline block">
+                    <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-philmech-gold">TMDC • TRAINING • DORM</div>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Training &amp; Visitor Facilities</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Technology management centers, conference halls, and trainee accommodations.
+                    </p>
+                </a>
+
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   asp-route-q="AFMechERN"
+                   class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-gold transition-colors duration-150 no-underline block">
+                    <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-philmech-gold">AFMECHERN • WORKSHOP • DEMO</div>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Networks, Workshops &amp; Demo Zones</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Fabrication workshops, machinery testing bays, and field demonstration plots.
+                    </p>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="border-t border-gray-300 dark:border-philmech-grey/40 bg-white/80 dark:bg-surface-dark-low/60 py-18 sm:py-20" id="features">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
+                <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-philmech-green dark:text-philmech-mint">
+                    CAPABILITIES
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-surface-dark dark:text-[#e2e2e5] m-0">
+                    What PHilMech Wayfinder does
+                </h2>
+                <p class="text-sm sm:text-base text-[#38393C] dark:text-[#bfc9bd] m-0">
+                    Everything you need to orient yourself on campus in seconds.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-green transition-colors duration-150">
+                    <span class="material-symbols-outlined text-philmech-gold text-[28px] block">360</span>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">360° panoramas</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Inspect building facades, entryways, and indoor lobbies with high-resolution 360° views.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-green transition-colors duration-150">
+                    <span class="material-symbols-outlined text-philmech-gold text-[28px] block">search</span>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Office &amp; division search</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Find any unit by acronym, full division title, or laboratory function in milliseconds.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-green transition-colors duration-150">
+                    <span class="material-symbols-outlined text-philmech-gold text-[28px] block">directions</span>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Guided directions</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Step-by-step visual arrows guiding you from the main gate straight to the destination door.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-green transition-colors duration-150">
+                    <span class="material-symbols-outlined text-philmech-gold text-[28px] block">bolt</span>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Fast look-up</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Zero-clutter interface engineered for immediate orientation on mobile or desktop.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-green transition-colors duration-150">
+                    <span class="material-symbols-outlined text-philmech-gold text-[28px] block">map</span>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Campus map</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Interactive spatial overview of all 19 buildings, roads, and pedestrian pathways.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-surface-dark-card border border-gray-300 dark:border-philmech-grey/40 p-6 space-y-3 hover:border-philmech-green transition-colors duration-150">
+                    <span class="material-symbols-outlined text-philmech-gold text-[28px] block">near_me</span>
+                    <h3 class="font-display text-lg font-semibold text-surface-dark dark:text-[#e2e2e5] m-0">Nearest first</h3>
+                    <p class="text-sm text-[#38393C] dark:text-[#bfc9bd] leading-relaxed m-0">
+                        Automatic distance sorting surfaces the closest facilities relative to your current location.
                     </p>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- PROBLEM -> SOLUTION SECTION -->
-<section class="section-block section-alt">
-    <div class="container-xl">
-        <div class="section-head">
-            <h2>Visiting a new office shouldn’t start with getting lost.</h2>
-            <p>Whether you are a researcher, trainee, supplier, or guest, PHilMech’s compound spans specialized divisions, labs, and demo facilities.</p>
-        </div>
-
-        <div class="ps-grid">
-            <article class="ps-card">
-                <div class="ps-half ps-problem">
-                    <span class="ps-tag tag-problem">Problem</span>
-                    <h3>Spread-out facilities</h3>
-                    <p>Divisions, workshops, dormitories, and testing areas are spread across the compound in buildings many visitors have never entered.</p>
+            <div class="mt-12 bg-philmech-green/10 dark:bg-philmech-green-dark/30 border border-philmech-green p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="font-display text-xl sm:text-2xl font-semibold text-surface-dark dark:text-[#e2e2e5]">
+                    Ready to walk the campus?
                 </div>
-                <div class="ps-half ps-solution">
-                    <span class="ps-tag tag-solution">Solution</span>
-                    <h3>360° views before you walk</h3>
-                    <p>Key entrances, roadways, and hallways are captured in 360° so landmarks already look familiar before you step on site.</p>
-                </div>
-            </article>
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   class="inline-flex items-center justify-center bg-philmech-gold hover:bg-philmech-gold-hover text-surface-dark font-mono text-xs font-semibold uppercase tracking-[0.1em] px-6 py-3.5 active:opacity-90 transition-colors duration-150 no-underline">
+                    Start exploring →
+                </a>
+            </div>
 
-            <article class="ps-card">
-                <div class="ps-half ps-problem">
-                    <span class="ps-tag tag-problem">Problem</span>
-                    <h3>Division acronyms that say little</h3>
-                    <p>Codes like AFMechERN, BPED, FMFOD, LSD, and AMDPC don’t tell you which road turn or building door leads inside.</p>
-                </div>
-                <div class="ps-half ps-solution">
-                    <span class="ps-tag tag-solution">Solution</span>
-                    <h3>Search by division, office, or room</h3>
-                    <p>Type any office name, division acronym, or facility in the search bar to pinpoint its exact building and entrance.</p>
-                </div>
-            </article>
-
-            <article class="ps-card">
-                <div class="ps-half ps-problem">
-                    <span class="ps-tag tag-problem">Problem</span>
-                    <h3>No time to wander around</h3>
-                    <p>Stopping to ask for directions between offices costs valuable time when you have a scheduled meeting or training.</p>
-                </div>
-                <div class="ps-half ps-solution">
-                    <span class="ps-tag tag-solution">Solution</span>
-                    <h3>Directions straight to the door</h3>
-                    <p>Follow the gold arrows along the clearest route, step by step, from the campus gate right to your destination.</p>
-                </div>
-            </article>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- MAPPED FACILITIES SHOWCASE -->
-<section class="section-block">
-    <div class="container-xl">
-        <div class="mapped-banner">
-            <div>
-                <span class="eyebrow-pill">Agency Coverage</span>
-                <h2 class="mt-2">Every key PHilMech facility, mapped.</h2>
-                <p class="mb-0">
-                    All 19 PHilMech offices, research divisions, laboratories, training centers, and demo farms are pinned on the campus map—built to expand room by room without changing how you navigate.
-                </p>
-            </div>
-            <div class="mapped-cta">
-                <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">View all 19 buildings →</a>
-            </div>
-        </div>
-
-        <div class="zone-grid">
-            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="Administration">
-                <span class="zone-code">ADMIN • LSD • FMFOD</span>
-                <h3>Administration &amp; Support</h3>
-                <p>Main Gate entry, Director’s Office, Finance, Administrative, and Laboratory Services.</p>
-            </a>
-            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="Research">
-                <span class="zone-code">R&amp;D • BPED • AMD</span>
-                <h3>Research &amp; Engineering Divisions</h3>
-                <p>Bio-Process Engineering, Agricultural Mechanization, and postharvest R&amp;D facilities.</p>
-            </a>
-            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="Training">
-                <span class="zone-code">TMDC • TRAINING • DORM</span>
-                <h3>Training &amp; Visitor Facilities</h3>
-                <p>Technology Management &amp; Demonstration Center, Training Hall, and Dormitory.</p>
-            </a>
-            <a class="zone-card" asp-controller="Navigate" asp-action="Index" asp-route-q="AFMechERN">
-                <span class="zone-code">AFMECHERN • WORKSHOP • DEMO</span>
-                <h3>Networks, Workshops &amp; Demo Zones</h3>
-                <p>AFMechERN Building, Machinery Workshop, Motorpool, and Field Demo Areas A–C.</p>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- WHAT IT DOES FEATURE GRID -->
-<section class="section-block section-alt">
-    <div class="container-xl">
-        <div class="section-head">
-            <h2>What PHilMech Wayfinder does</h2>
-            <p>Everything you need to orient yourself on campus in seconds.</p>
-        </div>
-
-        <div class="feature-grid">
-            <div class="feature-card">
-                <span class="feature-icon">🧭</span>
-                <h3>360° panoramas</h3>
-                <p>Inspect gates, road junctions, corridors, and doorways in full 360° before visiting.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🔎</span>
-                <h3>Office &amp; division search</h3>
-                <p>Look up any facility by full name, room label, or PHilMech division code.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">➜</span>
-                <h3>Guided directions</h3>
-                <p>Follow gold arrows along the route step by step with one-click back navigation.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">⚡</span>
-                <h3>Fast look-up</h3>
-                <p>Jump straight to a building’s entry panorama directly from the map or list drawer.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">🗺️</span>
-                <h3>Campus map</h3>
-                <p>See exact building pin locations across the PHilMech compound at a glance.</p>
-            </div>
-            <div class="feature-card">
-                <span class="feature-icon">📍</span>
-                <h3>Nearest first</h3>
-                <p>Enable location access on the map to see how far each building is from where you stand.</p>
-            </div>
-        </div>
-
-        <div class="bottom-cta">
-            <h3>Ready to walk the campus?</h3>
-            <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">Start exploring →</a>
-        </div>
-    </div>
-</section>
+</div>

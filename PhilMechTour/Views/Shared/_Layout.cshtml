@@ -1,12 +1,21 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+}
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PHilMech Wayfinder</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <title>@ViewData["Title"] - PHilMech 360° Wayfinder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
+
     <script>
         (function () {
             const savedTheme = localStorage.getItem('philmech-theme') || 'light';
@@ -14,147 +23,241 @@
         })();
     </script>
 </head>
-<body>
-    <a class="skip-link" href="#mainContent">Skip to content</a>
+<body class="min-h-screen flex flex-col bg-surface-light text-surface-dark dark:bg-surface-dark dark:text-[#e2e2e5] font-sans antialiased selection:bg-philmech-green selection:text-white">
 
-    <!-- Top Utility Bar (CLSU-iWAYS style) -->
-    <!-- Top Utility Bar -->
-    <div class="utility-bar">
-        <div class="container-xl utility-inner">
-            <div class="utility-location">
-                <span class="location-dot" aria-hidden="true"></span>
-                <span>PHilMech, Science City of Muñoz, Nueva Ecija</span>
+    <a href="#mainContent"
+       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[1300] focus:px-4 focus:py-2 focus:bg-philmech-gold focus:text-surface-dark focus:font-mono focus:text-xs focus:font-semibold focus:uppercase">
+        Skip to content
+    </a>
+
+    <!-- Top Telemetry & Live Search Bar -->
+    <div class="bg-surface-light-low dark:bg-surface-dark-lowest border-b border-gray-300 dark:border-outline-dark relative z-[1150]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col md:flex-row items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#38393C] dark:text-[#bfc9bd]">
+                <span class="w-2 h-2 bg-philmech-green dark:bg-philmech-mint inline-block shrink-0" aria-hidden="true"></span>
+                <span>PHilMech • Science City of Muñoz, Nueva Ecija</span>
             </div>
 
-            <div class="utility-search-wrap" id="globalSearchWrap">
-                <form class="utility-search" id="globalSearchForm" asp-controller="Navigate" asp-action="Index" method="get" role="search" autocomplete="off">
-                    <span class="search-leading-icon" aria-hidden="true">🔍</span>
+            <div class="relative w-full md:w-[27rem] lg:w-[31rem]" id="globalSearchWrap">
+                <form id="globalSearchForm"
+                      asp-controller="Navigate"
+                      asp-action="Index"
+                      method="get"
+                      role="search"
+                      autocomplete="off"
+                      class="flex items-center bg-white dark:bg-surface-dark-low border border-gray-300 dark:border-outline-dark focus-within:border-philmech-green dark:focus-within:border-philmech-mint transition-colors">
+                    <span class="material-symbols-outlined text-[18px] text-[#6D6E71] pl-3 pr-1.5 select-none" aria-hidden="true">search</span>
                     <input type="search"
                            id="globalSearchInput"
                            name="q"
                            placeholder="Search offices, labs, divisions, or buildings..."
-                           aria-label="Search offices, labs, divisions, or buildings" />
-                    <button type="button" class="search-clear-btn" id="globalSearchClear" hidden aria-label="Clear search">✕</button>
-                    <button type="submit" class="search-submit-btn">Find</button>
+                           aria-label="Search offices, labs, divisions, or buildings"
+                           class="w-full min-w-0 bg-transparent text-surface-dark dark:text-[#e2e2e5] placeholder-[#6D6E71] dark:placeholder-[#bfc9bd]/70 text-xs sm:text-sm py-1.5 pr-2 focus:outline-none" />
+                    <button type="button"
+                            id="globalSearchClear"
+                            hidden
+                            aria-label="Clear search"
+                            class="w-6 h-6 text-[#6D6E71] hover:text-surface-dark dark:hover:text-white text-xs [&:not([hidden])]:inline-flex items-center justify-center shrink-0 cursor-pointer">
+                        ✕
+                    </button>
+                    <button type="submit"
+                            class="px-3.5 py-1.5 bg-philmech-gold hover:bg-philmech-gold-hover text-surface-dark font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors shrink-0 cursor-pointer">
+                        Find
+                    </button>
                 </form>
 
                 <!-- Instant Live Search Dropdown -->
-                <div class="global-search-dropdown" id="globalSearchDropdown" hidden role="listbox" aria-label="Matching facilities"></div>
+                <div id="globalSearchDropdown"
+                     hidden
+                     role="listbox"
+                     aria-label="Matching facilities"
+                     class="absolute left-0 right-0 mt-1 bg-white dark:bg-surface-dark-low text-surface-dark dark:text-[#e2e2e5] shadow-2xl border border-gray-300 dark:border-outline-dark overflow-hidden z-[1200]">
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Main Navigation -->
-    <header class="site-header">
-        <div class="container-xl nav-inner">
-            <a class="brand-link" asp-controller="Home" asp-action="Index">
-                <span class="brand-badge" aria-hidden="true">360°</span>
-                <span class="brand-text">
-                    <strong>PHilMech Wayfinder</strong>
-                    <small>Campus &amp; Indoor Navigation</small>
-                </span>
-            </a>
+    <!-- Main Tactical Navigation Header -->
+    <header class="sticky top-0 z-[1100] w-full bg-white/95 dark:bg-surface-dark-low/95 backdrop-blur-md border-b border-gray-300 dark:border-outline-dark">
+        <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-3.5 gap-4">
+            <div class="flex items-center gap-6 sm:gap-8">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="font-display text-lg sm:text-[20px] font-bold tracking-tight text-surface-dark dark:text-[#e2e2e5] flex items-center gap-2.5 no-underline">
+                    <span class="w-2.5 h-2.5 @(currentController == "Navigate" ? "bg-philmech-gold" : "bg-philmech-green") inline-block" aria-hidden="true"></span>
+                    <span>PHilMech 360°</span>
+                </a>
 
-            <nav class="main-nav" aria-label="Primary Navigation">
-                <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
-                   asp-controller="Home" asp-action="Index">Home</a>
-                <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Navigate" ? "active" : "")"
-                   asp-controller="Navigate" asp-action="Index">Navigate</a>
-                <button type="button" class="nav-item nav-btn-link" id="openGuideBtn">Guide</button>
+                <nav class="hidden md:flex items-center gap-6" aria-label="Primary Navigation">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="font-mono text-xs uppercase tracking-[0.1em] pb-1 transition-colors duration-150 no-underline @(currentController == "Home" ? "text-philmech-gold border-b-2 border-philmech-gold font-semibold" : "text-[#38393C] dark:text-[#bfc9bd] hover:text-surface-dark dark:hover:text-[#e2e2e5]")">
+                        Home
+                    </a>
+                    <a asp-controller="Navigate"
+                       asp-action="Index"
+                       class="font-mono text-xs uppercase tracking-[0.1em] pb-1 transition-colors duration-150 no-underline @(currentController == "Navigate" ? "text-philmech-gold border-b-2 border-philmech-gold font-semibold" : "text-[#38393C] dark:text-[#bfc9bd] hover:text-surface-dark dark:hover:text-[#e2e2e5]")">
+                        Campus Map
+                    </a>
+                    <button type="button"
+                            id="openGuideBtn"
+                            class="font-mono text-xs uppercase tracking-[0.1em] pb-1 text-[#38393C] dark:text-[#bfc9bd] hover:text-surface-dark dark:hover:text-[#e2e2e5] transition-colors duration-150 cursor-pointer">
+                        Guide
+                    </button>
+                </nav>
+            </div>
 
-                <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Switch color theme" title="Switch light/dark theme">
-                    <span id="themeToggleIcon">🌙</span>
-                    <span id="themeToggleLabel" class="d-none d-sm-inline">Dark</span>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   aria-label="Explore Campus Map"
+                   title="Explore Campus Map"
+                   class="hidden sm:inline-flex items-center justify-center p-2 border border-gray-300 dark:border-outline-dark bg-surface-light dark:bg-surface-dark-card text-[#38393C] dark:text-[#bfc9bd] hover:text-philmech-gold hover:border-philmech-gold transition-colors duration-150 no-underline">
+                    <span class="material-symbols-outlined text-[20px] leading-none block">explore</span>
+                </a>
+
+                <button type="button"
+                        id="mobileGuideBtn"
+                        aria-label="Open Quick Guide"
+                        title="How to use PHilMech 360°"
+                        class="inline-flex items-center justify-center p-2 border border-gray-300 dark:border-outline-dark bg-surface-light dark:bg-surface-dark-card text-[#38393C] dark:text-[#bfc9bd] hover:text-philmech-gold hover:border-philmech-gold transition-colors duration-150 cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px] leading-none block">help</span>
                 </button>
-            </nav>
+
+                <button type="button"
+                        id="themeToggleBtn"
+                        aria-label="Toggle dark/light mode"
+                        title="Toggle dark/light mode"
+                        class="inline-flex items-center justify-center p-2 border border-gray-300 dark:border-outline-dark bg-surface-light dark:bg-surface-dark-card text-[#38393C] dark:text-[#bfc9bd] hover:text-philmech-gold hover:border-philmech-gold transition-colors duration-150 cursor-pointer">
+                    <span id="themeToggleIcon" class="material-symbols-outlined text-[20px] leading-none block">dark_mode</span>
+                </button>
+
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   class="bg-philmech-green text-white dark:text-[#8fe1a1] border border-philmech-green dark:border-philmech-mint/30 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.1em] px-3.5 sm:px-4 py-2.5 hover:bg-philmech-green-dark active:opacity-80 transition-colors duration-150 inline-flex items-center gap-2 no-underline">
+                    <span>Launch 360° Tour</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <main id="mainContent" role="main">
+    <main id="mainContent" role="main" class="flex-1 flex flex-col">
         @RenderBody()
     </main>
 
-    <!-- Institutional Footer -->
-    <footer class="site-footer">
-        <div class="container-xl footer-grid">
-            <div>
-                <div class="footer-title">PHilMech 360° Wayfinder</div>
-                <p class="footer-desc">
-                    Philippine Center for Postharvest Development and Mechanization<br />
-                    CLSU Compound, Science City of Muñoz, Nueva Ecija, Philippines 3120
-                </p>
-            </div>
-            <div>
-                <div class="footer-heading">Quick Links</div>
-                <ul class="footer-links">
-                    <li><a asp-controller="Home" asp-action="Index">Overview</a></li>
-                    <li><a asp-controller="Navigate" asp-action="Index">Interactive Campus Map</a></li>
-                    <li><button type="button" class="footer-link-btn" id="footerGuideBtn">How to Use the Guide</button></li>
-                </ul>
-            </div>
-            <div>
-                <div class="footer-heading">Campus Info</div>
-                <p class="footer-desc mb-1">19 Buildings, Divisions &amp; Demo Zones Mapped</p>
-                <p class="footer-desc mb-0">&copy; @DateTime.Now.Year PHilMech Wayfinder. All Rights Reserved.</p>
-            </div>
+    <!-- Footer -->
+    <footer class="bg-surface-light-low dark:bg-surface-dark-lowest border-t border-gray-300 dark:border-outline-dark w-full">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-7 gap-4">
+            <p class="text-xs sm:text-sm text-[#38393C] dark:text-[#bfc9bd] m-0 text-center md:text-left">
+                &copy; @DateTime.Now.Year PHilMech 360° Campus &amp; Indoor Wayfinding · Science City of Muñoz, Nueva Ecija.
+            </p>
+            <nav class="flex flex-wrap items-center justify-center gap-6" aria-label="Footer Navigation">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="font-mono text-[11px] uppercase tracking-[0.12em] transition-colors no-underline @(currentController == "Home" ? "text-philmech-gold" : "text-[#38393C] dark:text-[#bfc9bd] hover:text-surface-dark dark:hover:text-[#e2e2e5]")">
+                    Home
+                </a>
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   class="font-mono text-[11px] uppercase tracking-[0.12em] transition-colors no-underline @(currentController == "Navigate" ? "text-philmech-gold" : "text-[#38393C] dark:text-[#bfc9bd] hover:text-surface-dark dark:hover:text-[#e2e2e5]")">
+                    Campus Map
+                </a>
+                <button type="button"
+                        id="footerGuideBtn"
+                        class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#38393C] dark:text-[#bfc9bd] hover:text-surface-dark dark:hover:text-[#e2e2e5] transition-colors cursor-pointer">
+                    Quick Guide
+                </button>
+            </nav>
         </div>
     </footer>
 
     <!-- Interactive Quick Guide Modal -->
-    <div class="guide-backdrop" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
-        <div class="guide-card">
-            <div class="guide-card-header">
+    <div id="guideModal"
+         hidden
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="guideModalTitle"
+         class="fixed inset-0 z-[1250] bg-black/70 backdrop-blur-xs p-4 [&:not([hidden])]:flex items-center justify-center">
+        <div class="w-full max-w-lg bg-white dark:bg-surface-dark-low text-surface-dark dark:text-[#e2e2e5] border border-gray-300 dark:border-outline-dark shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-philmech-green text-white border-b border-philmech-green-dark flex items-start justify-between gap-4">
                 <div>
-                    <span class="eyebrow-pill">1-Minute Walkthrough</span>
-                    <h2 id="guideModalTitle" class="h4 mb-0 mt-1">How to Navigate PHilMech in 360°</h2>
+                    <span class="inline-block px-2 py-0.5 bg-philmech-gold text-surface-dark font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
+                        1-Minute Walkthrough
+                    </span>
+                    <h2 id="guideModalTitle" class="font-display text-lg font-bold mt-1.5 mb-0">
+                        How to Navigate PHilMech in 360°
+                    </h2>
                 </div>
-                <button type="button" class="guide-close" id="closeGuideBtn" aria-label="Close guide">✕</button>
+                <button type="button"
+                        id="closeGuideBtn"
+                        aria-label="Close guide"
+                        class="w-8 h-8 border border-white/25 text-white hover:bg-white/10 inline-flex items-center justify-center font-mono text-sm transition cursor-pointer">
+                    ✕
+                </button>
             </div>
 
-            <div class="guide-steps">
-                <div class="guide-step">
-                    <span class="step-num">1</span>
+            <div class="p-5 space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                    <span class="w-7 h-7 bg-philmech-navy text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        01
+                    </span>
                     <div>
-                        <strong>Pick a Building or Search an Office</strong>
-                        <p>Click any gold pin on the campus map or open <em>Show List</em> to search by division code (e.g., AFMechERN, BPED, TMDC) or room name.</p>
+                        <strong class="block font-display text-surface-dark dark:text-[#e2e2e5]">Pick a Building or Search an Office</strong>
+                        <p class="text-xs text-[#38393C] dark:text-[#bfc9bd] mt-0.5 mb-0 leading-relaxed">
+                            Click any pin on the campus map or open <em>Show List</em> to search by division code (e.g., AFMechERN, BPED, TMDC) or room name.
+                        </p>
                     </div>
                 </div>
-                <div class="guide-step">
-                    <span class="step-num">2</span>
+
+                <div class="flex items-start gap-3">
+                    <span class="w-7 h-7 bg-philmech-navy text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        02
+                    </span>
                     <div>
-                        <strong>Look Around in 360°</strong>
-                        <p>Drag across the panorama viewer to inspect entrances, hallways, and landmarks before walking there in person.</p>
+                        <strong class="block font-display text-surface-dark dark:text-[#e2e2e5]">Look Around in 360°</strong>
+                        <p class="text-xs text-[#38393C] dark:text-[#bfc9bd] mt-0.5 mb-0 leading-relaxed">
+                            Drag across the panorama viewer to inspect entrances, hallways, and landmarks before walking there in person.
+                        </p>
                     </div>
                 </div>
-                <div class="guide-step">
-                    <span class="step-num">3</span>
+
+                <div class="flex items-start gap-3">
+                    <span class="w-7 h-7 bg-philmech-navy text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        03
+                    </span>
                     <div>
-                        <strong>Follow the Gold Arrows to the Door</strong>
-                        <p>Click the glowing gold <strong>➜</strong> arrows to step forward along the route, use <strong>↩</strong> to step back, or click <strong>← Campus Map</strong> anytime.</p>
+                        <strong class="block font-display text-surface-dark dark:text-[#e2e2e5]">Follow the Gold Arrows to the Door</strong>
+                        <p class="text-xs text-[#38393C] dark:text-[#bfc9bd] mt-0.5 mb-0 leading-relaxed">
+                            Click the glowing gold <strong class="text-philmech-gold">➜</strong> arrows to step forward along the route, use <strong>↩</strong> to step back, or click <strong>← Campus Map</strong> anytime.
+                        </p>
                     </div>
                 </div>
             </div>
 
-            <div class="guide-card-footer">
-                <button type="button" class="btn-wf-secondary" id="dismissGuideBtn">Close</button>
-                <a class="btn-wf-primary" asp-controller="Navigate" asp-action="Index">Open Campus Map →</a>
+            <div class="px-5 py-3.5 bg-surface-light-low dark:bg-surface-dark-lowest border-t border-gray-300 dark:border-outline-dark flex items-center justify-end gap-2.5">
+                <button type="button"
+                        id="dismissGuideBtn"
+                        class="px-4 py-2 border border-gray-300 dark:border-outline-dark font-mono text-xs uppercase tracking-[0.1em] text-surface-dark dark:text-[#e2e2e5] hover:border-philmech-gold transition cursor-pointer">
+                    Close
+                </button>
+                <a asp-controller="Navigate"
+                   asp-action="Index"
+                   class="px-4 py-2 bg-philmech-gold hover:bg-philmech-gold-hover text-surface-dark font-mono text-xs font-semibold uppercase tracking-[0.1em] no-underline transition">
+                    Open Campus Map →
+                </a>
             </div>
         </div>
     </div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         (function () {
             const root = document.documentElement;
             const toggleBtn = document.getElementById('themeToggleBtn');
             const toggleIcon = document.getElementById('themeToggleIcon');
-            const toggleLabel = document.getElementById('themeToggleLabel');
 
             function syncThemeUI(theme) {
-                if (!toggleIcon || !toggleLabel) return;
-                toggleIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-                toggleLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+                if (!toggleIcon) return;
+                toggleIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
             }
 
             syncThemeUI(root.getAttribute('data-theme') || 'light');
@@ -169,6 +272,7 @@
             const guideModal = document.getElementById('guideModal');
             const openBtns = [
                 document.getElementById('openGuideBtn'),
+                document.getElementById('mobileGuideBtn'),
                 document.getElementById('footerGuideBtn'),
                 document.getElementById('heroGuideBtn')
             ];
@@ -186,11 +290,15 @@
             guideModal?.addEventListener('click', (e) => {
                 if (e.target === guideModal) guideModal.hidden = true;
             });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && guideModal && !guideModal.hidden) {
+                    guideModal.hidden = true;
+                }
+            });
         })();
     </script>
 
     <script src="~/js/global-search.js" asp-append-version="true"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
