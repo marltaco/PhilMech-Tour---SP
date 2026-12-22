@@ -1,21 +1,36 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.15">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="wwwroot\images\panoramas\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="wwwroot\images\panoramas\" />
+	</ItemGroup>
+
+	<Target Name="NpmInstall" BeforeTargets="BuildTailwindCss" Condition="!Exists('$(MSBuildProjectDirectory)/node_modules')">
+		<Message Importance="high" Text="Installing npm packages..." />
+		<Exec Command="npm install" WorkingDirectory="$(MSBuildProjectDirectory)" />
+	</Target>
+
+	<Target Name="BuildTailwindCss" BeforeTargets="BeforeBuild">
+		<Message Importance="high" Text="Compiling Tailwind CSS..." />
+		<Exec Command="npm run css:build" WorkingDirectory="$(MSBuildProjectDirectory)" />
+	</Target>
+	
+	<Target Name="BuildReactApp" BeforeTargets="BeforeBuild" DependsOnTargets="NpmInstall">
+		<Message Importance="high" Text="Bundling React UI with Vite..." />
+		<Exec Command="npm run react:build" />
+	</Target>
 
 </Project>

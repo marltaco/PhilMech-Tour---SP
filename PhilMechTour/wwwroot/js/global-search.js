@@ -54,21 +54,17 @@
         return window.location.pathname.toLowerCase().includes('/navigate');
     }
 
-    // Syncs query into /Navigate's building list drawer in real time
-    function syncNavigateDrawer(query, autoOpenDrawer = true) {
+    // Syncs query (and optional selected building) into /Navigate's React app
+    function syncNavigateDrawer(query, autoOpenDrawer = true, selectedId = null) {
         if (!isOnNavigatePage()) return;
 
-        const drawer = document.getElementById('buildingDrawer');
-        const drawerInput = document.getElementById('roomSearch');
-
-        if (autoOpenDrawer && drawer && drawer.hidden) {
-            drawer.hidden = false;
-        }
-
-        if (drawerInput && drawerInput.value !== query) {
-            drawerInput.value = query;
-            drawerInput.dispatchEvent(new Event('input', { bubbles: true }));
-        }
+        window.dispatchEvent(new CustomEvent('wayfinder:search', {
+            detail: {
+                q: query,
+                buildingId: selectedId != null && selectedId !== '' ? Number(selectedId) : null,
+                openDrawer: autoOpenDrawer
+            }
+        }));
     }
 
     function buildSearchMatches(buildings, rawQuery) {
@@ -158,28 +154,30 @@
 
         if (matches.length === 0) {
             dropdown.innerHTML = `
-                <div class="gs-empty">
-                    No exact match for "<strong>${escapeHtml(q)}</strong>". Press <strong>Enter</strong> to search the full campus list.
+                <div class="px-4 py-3 text-xs text-[#38393C] dark:text-[#bfc9bd]">
+                    No exact match for "<strong class="text-surface-dark dark:text-[#e2e2e5]">${escapeHtml(q)}</strong>". Press <strong class="text-surface-dark dark:text-[#e2e2e5]">Enter</strong> to search the full campus list.
                 </div>`;
             dropdown.hidden = false;
             return;
         }
 
-        dropdown.innerHTML = matches.map((item, idx) => `
+        dropdown.innerHTML = `<div class="max-h-80 overflow-y-auto divide-y divide-gray-200 dark:divide-outline-dark">${matches.map((item, idx) => `
             <button type="button"
-                    class="gs-item"
+                    class="gs-item w-full text-left px-3.5 py-2.5 flex items-center gap-3 hover:bg-surface-light-low dark:hover:bg-surface-dark-card transition-colors cursor-pointer"
                     role="option"
                     data-idx="${idx}"
                     data-bldg-id="${item.buildingId ?? ''}"
                     data-query="${escapeHtml(item.queryText)}">
-                <span class="gs-item-badge">${escapeHtml(item.badge)}</span>
-                <span class="gs-item-body">
-                    <strong>${escapeHtml(item.title)}</strong>
-                    <small>${escapeHtml(item.subtitle)}</small>
+                <span class="px-2 py-0.5 bg-philmech-green/10 dark:bg-philmech-green/30 border border-philmech-green/40 text-philmech-green dark:text-philmech-mint font-mono text-[10px] font-semibold uppercase tracking-[0.1em] shrink-0">
+                    ${escapeHtml(item.badge)}
                 </span>
-                <span class="gs-item-action">Go →</span>
+                <span class="flex-1 min-w-0">
+                    <strong class="block font-display text-xs sm:text-sm font-semibold text-surface-dark dark:text-[#e2e2e5] truncate">${escapeHtml(item.title)}</strong>
+                    <small class="block text-[11px] text-[#38393C] dark:text-[#bfc9bd] truncate">${escapeHtml(item.subtitle)}</small>
+                </span>
+                <span class="font-mono text-[11px] font-semibold uppercase text-philmech-gold shrink-0">Go →</span>
             </button>
-        `).join('');
+        `).join('')}</div>`;
 
         dropdown.hidden = false;
 
@@ -191,10 +189,7 @@
 
                 if (isOnNavigatePage()) {
                     searchInput.value = queryText;
-                    syncNavigateDrawer(queryText, true);
-                    if (bldgId && typeof window.openBuildingTour === 'function') {
-                        window.openBuildingTour(Number(bldgId));
-                    }
+                    syncNavigateDrawer(queryText, true, bldgId);
                 } else {
                     const params = new URLSearchParams();
                     params.set('q', queryText);
@@ -257,37 +252,14 @@
         }
     });
 
-    // On /Navigate page load: read ?q= and ?bldg= from URL and auto-filter drawer
+    // Keep the top search bar synced with ?q= after redirecting from Home (/)
     window.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         const initialQ = params.get('q');
-        const initialBldg = params.get('bldg');
 
         if (initialQ) {
             searchInput.value = initialQ;
             if (clearBtn) clearBtn.hidden = false;
         }
-
-        if (!isOnNavigatePage() || (!initialQ && !initialBldg)) return;
-
-        let attempts = 0;
-        const timer = setInterval(() => {
-            attempts++;
-            const drawerInput = document.getElementById('roomSearch');
-            const listEl = document.getElementById('buildingList');
-            const isPopulated = listEl && listEl.children.length > 0;
-
-            if (drawerInput && isPopulated) {
-                clearInterval(timer);
-                if (initialQ) {
-                    syncNavigateDrawer(initialQ, true);
-                }
-                if (initialBldg && typeof window.openBuildingTour === 'function') {
-                    window.openBuildingTour(Number(initialBldg));
-                }
-            } else if (attempts >= 25) {
-                clearInterval(timer);
-            }
-        }, 120);
     });
 })();
